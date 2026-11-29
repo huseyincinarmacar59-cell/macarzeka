@@ -2887,9 +2887,11 @@ function toast(msg){
 function msAl(mid){ return veri.musteriler.filter(function(m){return m.id===mid;})[0]||null; }
 function satislari(mid){ return veri.satislar.filter(function(s){return s.musteriId===mid;}).sort(function(a,b){return (b.tarih||"").localeCompare(a.tarih||"");}); }
 function odemeleri(mid){ return veri.odemeler.filter(function(o){return o.musteriId===mid;}).sort(function(a,b){return (b.tarih||"").localeCompare(a.tarih||"");}); }
-function toplamAlis(mid){ var t=0; veri.satislar.forEach(function(s){ if(s.musteriId===mid) t+=Number(s.tutar)||0; }); return t; }
-function toplamOdeme(mid){ var t=0; veri.odemeler.forEach(function(o){ if(o.musteriId===mid) t+=Number(o.tutar)||0; }); return t; }
-function borc(mid){ return Math.max(0, toplamAlis(mid)-toplamOdeme(mid)); }
+/* kuruşa yuvarla: 0,1+0,2 gibi toplamlar 0,30000000004 olup tam ödenmiş borcu "0 ₺ borç var" göstermesin */
+function kurus(n){ return Math.round((Number(n)||0)*100)/100; }
+function toplamAlis(mid){ var t=0; veri.satislar.forEach(function(s){ if(s.musteriId===mid) t+=Number(s.tutar)||0; }); return kurus(t); }
+function toplamOdeme(mid){ var t=0; veri.odemeler.forEach(function(o){ if(o.musteriId===mid) t+=Number(o.tutar)||0; }); return kurus(t); }
+function borc(mid){ return Math.max(0, kurus(toplamAlis(mid)-toplamOdeme(mid))); }
 function enYakinVade(mid){
   var v=null;
   satislari(mid).forEach(function(s){ if(s.vade && (!v || s.vade<v)) v=s.vade; });
@@ -3688,7 +3690,7 @@ function panelHTML(){
   var bas=ayBasi(), ayS=0, ayO=0;
   veri.satislar.forEach(function(s){ if((s.tarih||"")>=bas) ayS+=Number(s.tutar)||0; });
   veri.odemeler.forEach(function(o){ if((o.tarih||"")>=bas) ayO+=Number(o.tutar)||0; });
-  var kalan=0; veri.musteriler.forEach(function(m){ kalan+=borc(m.id); });
+  var kalan=0; veri.musteriler.forEach(function(m){ kalan+=borc(m.id); }); kalan=kurus(kalan);
 
   var hareket=[];
   veri.satislar.forEach(function(s){ hareket.push({t:s.tarih,mid:s.musteriId,ne:esc(s.urun)+(s.miktar?" ("+esc(s.miktar)+")":""),tut:s.tutar,tip:"satis"}); });
