@@ -1,7 +1,7 @@
 /* Macar Talimat — ilaç kullanım talimatı programı */
 "use strict";
 
-const SURUM = "1.10.0";
+const SURUM = "1.10.1";
 const ANAHTAR = "macar-talimat-v1";
 const ESKI_ANAHTAR = ["macar", "rec" + "ete-v1"].join("-"); // eski sürümden veri taşıma
 
@@ -75,6 +75,8 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const kucuk = (s) => String(s ?? "").toLocaleLowerCase("tr-TR");
+// aramada Türkçe harf farkı önemsiz: "sulfat" → "Sülfat", "seker" → "Şeker"
+const sade = (s) => kucuk(s).replace(/[çğıöşüâîû]/g, (c) => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" }[c]));
 const sirala = (a, b) => a.ad.localeCompare(b.ad, "tr-TR", { sensitivity: "base" });
 const bugun = () => {
   const d = new Date();
@@ -99,8 +101,8 @@ function bildir(mesaj, tur) {
 
 function eslesir(ilac, q) {
   if (!q) return true;
-  const metin = kucuk([ilac.ad, ilac.nasil, katAd(ilac.kategori)].join(" "));
-  return kucuk(q).split(/\s+/).filter(Boolean).every((p) => metin.includes(p));
+  const metin = sade([ilac.ad, ilac.nasil, katAd(ilac.kategori)].join(" "));
+  return sade(q).split(/\s+/).filter(Boolean).every((p) => metin.includes(p));
 }
 
 const ilkSatir = (s) => String(s || "").split("\n").map((x) => x.trim()).find(Boolean) || "Kullanım bilgisi yok";
@@ -424,8 +426,8 @@ $("#ilacSil").addEventListener("click", () => {
 
 /* ---------------- geçmiş ---------------- */
 function gecmisCiz() {
-  const q = kucuk($("#gAra").value.trim());
-  const liste = veri.talimatlar.filter((r) => !q || kucuk(r.musteri).includes(q));
+  const q = sade($("#gAra").value.trim());
+  const liste = veri.talimatlar.filter((r) => !q || sade(r.musteri).includes(q));
   $("#gecmisSayi").textContent = veri.talimatlar.length;
   $("#gecmisBos").classList.toggle("gizli", veri.talimatlar.length > 0);
   $("#gecmisListe").innerHTML = liste.map((r) => `

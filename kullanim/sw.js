@@ -1,5 +1,5 @@
 /* Macar Talimat service worker — çevrimdışı çalışma + otomatik güncelleme */
-const SURUM = "macar-talimat-1.10.0";
+const SURUM = "macar-talimat-1.10.1";
 const DOSYALAR = ["./", "index.html", "style.css", "app.js", "kilit.js", "klasor.js", "manifest.webmanifest",
   "icons/logo.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 
