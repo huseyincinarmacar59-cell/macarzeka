@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://0.peerjs.com wss://0.peerjs.com https://ntfy.sh https://*.trycloudflare.com http://127.0.0.1:7799">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://0.peerjs.com wss://0.peerjs.com">
 <title>MacarZeka — Müşteri Takibi</title>
 
 <!-- Telefonda "Ana Ekrana Ekle" dendiğinde uygulama gibi açılsın -->
@@ -4638,28 +4638,6 @@ function basla(){
   }
 }
 basla();
-</script>
-<!-- MACAR-DEPO: dükkandaki ortak depoya bağlantı -->
-<script src="macar-depo.js"></script>
-<script>
-(function () {
-  if (!window.MacarDepo) return;
-  var asil = kaydet;
-  kaydet = function () { var r = asil.apply(this, arguments); MacarDepo.degisti(); return r; };
-  var s = MacarDepo.sema(function () { return veri; }, { diziler: { musteriler: "id", satislar: "id", odemeler: "id" } });
-  MacarDepo.kur({
-    uyg: "zeka", renk: "#1f6b3a",
-    al: s.al,
-    uygula: function (l) {
-      // müşteri önce gelsin ki satış/ödeme sahipsiz kalmasın
-      l.sort(function (a, b) { return (a.k.indexOf("d:musteriler:") === 0 ? 0 : 1) - (b.k.indexOf("d:musteriler:") === 0 ? 0 : 1); });
-      s.uygula(l);
-    },
-    kaydet: function () { kaydet(); },
-    tazele: function () { if (typeof ciz === "function") ciz(); },
-    cipKonum: "@media (max-width:760px){.mdp-cip{bottom:calc(92px + env(safe-area-inset-bottom))}} @media (min-width:761px){.mdp-cip{left:auto;right:16px;bottom:16px}}"
-  });
-})();
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* Macar Gübre service worker — önce internetten en yeni sürümü alır, internet yoksa kayıtlı kopyayla açılır */
-const SURUM = "macar-gubre-3";
-const DOSYALAR = ["./", "index.html", "manifest.webmanifest", "macar-depo.js", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
+const SURUM = "macar-gubre-1";
+const DOSYALAR = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR))); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== SURUM).map((x) => caches.delete(x)))).then(() => self.clients.claim()));
