@@ -909,5 +909,26 @@ tarihCiz();ciz();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 </script>
+<!-- MACAR-DEPO: dükkandaki ortak depoya bağlantı -->
+<script src="macar-depo.js"></script>
+<script>
+(function () {
+  if (!window.MacarDepo) return;
+  const asil = kaydet;
+  kaydet = function () { const r = asil.apply(this, arguments); MacarDepo.degisti(); return r; };
+  const s = MacarDepo.sema(() => db, {
+    diziler: { hareket: "id", odeme: "id" },
+    haritalar: ["birim", "fiyat", "esik"],
+    kumeler: { gubreler: (a) => key(a) }
+  });
+  MacarDepo.kur({
+    uyg: "gubre", renk: "#1f6b3a",
+    al: s.al, uygula: s.uygula,
+    kaydet: () => kaydet(),
+    tazele: () => ciz(),
+    cipKonum: "@media (max-width:760px){.mdp-cip{bottom:calc(86px + env(safe-area-inset-bottom))}}"
+  });
+})();
+</script>
 </body>
 </html>

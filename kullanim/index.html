@@ -612,5 +612,25 @@
   Kilit.baslat();
 </script>
 <script src="klasor.js"></script>
+<!-- MACAR-DEPO: dükkandaki ortak depoya bağlantı -->
+<script src="macar-depo.js"></script>
+<script>
+(function () {
+  if (!window.MacarDepo) return;
+  const asil = kaydet;
+  kaydet = function () { const r = asil.apply(this, arguments); MacarDepo.degisti(); return r; };
+  const s = MacarDepo.sema(() => veri, { diziler: { ilaclar: "id", talimatlar: "id", kategoriler: "id" }, tekler: ["ayar"] });
+  MacarDepo.kur({
+    uyg: "talimat", renk: "#1f6b3a",
+    al: s.al, uygula: s.uygula,
+    kaydet: () => kaydet(),
+    tazele: () => {
+      const b = document.querySelector(".sekme.aktif");
+      sekmeAc(b ? b.dataset.sekme : "kullanim");
+      if (typeof katCiz === "function") try { katCiz(); } catch (e) {}
+    }
+  });
+})();
+</script>
 </body>
 </html>
