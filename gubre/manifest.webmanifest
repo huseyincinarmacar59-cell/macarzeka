@@ -1,0 +1,17 @@
+{
+  "name": "Macar Gübre",
+  "short_name": "Macar Gübre",
+  "description": "Macar Tarım gübre stok, satış ve borç takibi",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf3ee",
+  "theme_color": "#1f6b3a",
+  "lang": "tr",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
